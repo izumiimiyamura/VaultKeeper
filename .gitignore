@@ -6,6 +6,12 @@ __pycache__/
 # C extensions
 *.so
 
+# Database
+*.db
+
+#keys
+*.key
+
 # Distribution / packaging
 .Python
 build/
