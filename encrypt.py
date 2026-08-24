@@ -22,8 +22,10 @@ def encrypt_text(text):
 
 
 def decrypt_text(encrypted_text):
-    key = get_key()
-    f = Fernet(key)
-
-    decrypted = f.decrypt(encrypted_text.encode('ascii'))
-    return decrypted.decode('utf-8')  # bytes → str (UTF-8)
+    try:
+        key = get_key()
+        f = Fernet(key)
+        decrypted = f.decrypt(encrypted_text.encode('ascii'))
+        return decrypted.decode('utf-8')  # bytes → str (UTF-8)
+    except FileNotFoundError:
+        return "secret.key file not found. Please generate a key first."

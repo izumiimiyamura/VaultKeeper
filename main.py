@@ -1,6 +1,8 @@
-from encrypt import generate_key
+import os
+from encrypt import generate_key, get_key
 from email import add_email
 from database import init_db
+from lookup import lookup_email
 
 def main():
     # Initialize database (creates tables if they don't exist)
@@ -9,8 +11,9 @@ def main():
     except:
         pass  # Tables already exist
     
-    # Create a key everytime main is called
-    generate_key()
+    # Create a key if it doesn't exist
+    if not os.path.exists("secret.key"):
+        generate_key()
 
     while True:
         print("What would you like to do?\n")
@@ -22,7 +25,10 @@ def main():
         elif action in ["aa","AA", "add account", "Add Account"]:
             pass
         elif action in ["la", "LA", "lookup account", "Lookup Account"]:
-            pass
+            address, password = lookup_email()
+            print(f"\nEmail: {address}")
+            print(f"Password: {password}\n")
+
         elif action in ["q", "Q", "quit", "Quit"]:
             print("Exiting Program !!")
             return

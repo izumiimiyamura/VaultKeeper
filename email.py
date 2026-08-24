@@ -1,4 +1,4 @@
-from encrypt import encrypt_text, decrypt_text
+from encrypt import encrypt_text
 from database import connect_db
 import sqlite3
 
