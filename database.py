@@ -15,7 +15,7 @@ def init_db():
     cursor.execute("""
     CREATE TABLE apps (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
-            name TEXT NOT NULL,
+            name TEXT UNIQUE NOT NULL,
             url TEXT
         );
     """)

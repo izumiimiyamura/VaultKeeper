@@ -25,9 +25,12 @@ def main():
         elif action in ["aa","AA", "add account", "Add Account"]:
             pass
         elif action in ["la", "LA", "lookup account", "Lookup Account"]:
-            address, password = lookup_email()
-            print(f"\nEmail: {address}")
-            print(f"Password: {password}\n")
+            try:
+                address, password = lookup_email()
+                print(f"\nEmail: {address}")
+                print(f"Password: {password}\n")
+            except:
+                pass
 
         elif action in ["q", "Q", "quit", "Quit"]:
             print("Exiting Program !!")

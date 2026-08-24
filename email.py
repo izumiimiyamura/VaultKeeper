@@ -1,18 +1,13 @@
 from encrypt import encrypt_text
 from database import connect_db
+from helpers import get_input
 import sqlite3
 
 
 def add_email():
-
-    while True:
-        address = input("Enter email address: ")
-        password = input("Enter email password: ")
-        if not address or not password:
-            continue
-
-        notes = input("Enter Note: ")
-        break
+    address = get_input("Enter email address: ")
+    password = get_input("Enter password: ")
+    notes = input("Enter note: ")
 
     # Connect to db
     conn = connect_db()
