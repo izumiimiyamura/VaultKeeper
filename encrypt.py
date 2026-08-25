@@ -14,14 +14,14 @@ def get_key():
 
 
 # Encrypt text
-def encrypt_text(text):
+def encrypt_password(text):
     key = get_key()
     f = Fernet(key)
     encrypted = f.encrypt(text.encode())      # bytes → Fernet token (bytes)
     return encrypted.decode('ascii')          # bytes → str, for TEXT column
 
 
-def decrypt_text(encrypted_text):
+def decrypt_password(encrypted_text):
     try:
         key = get_key()
         f = Fernet(key)

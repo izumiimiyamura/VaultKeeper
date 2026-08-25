@@ -1,5 +1,5 @@
 from database import connect_db
-from encrypt import decrypt_text
+from encrypt import decrypt_password
 from helpers import get_input
 
 
@@ -11,7 +11,7 @@ def lookup_email():
     try:
         address, encrypted_password = cursor.execute("SELECT address, password_encrypted FROM emails WHERE address = ?",
                             (email,)).fetchone()
-        decrypted_password = decrypt_text(encrypted_password)
+        decrypted_password = decrypt_password(encrypted_password)
         return address, decrypted_password
     except TypeError:
         print(f"Email : {email} not found")
