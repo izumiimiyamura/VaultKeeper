@@ -5,8 +5,8 @@ import sqlite3
 
 
 def add_email(**kwargs):
-    if kwargs.from_accouts:
-        address = kwargs.address
+    if kwargs.get("from_accouts"):
+        address = kwargs["address"]
         password = get_input("Enter Password: ")
         notes = input("Enter note: ")
 

@@ -3,7 +3,7 @@ from accounts import add_account
 from encrypt import generate_key, get_key
 from email import add_email
 from database import init_db
-from lookup import lookup_email
+from lookup import lookup_email, lookup_account
 
 
 def main():
@@ -29,11 +29,10 @@ def main():
             
         elif action in ["la", "LA", "lookup account", "Lookup Account"]:
             try:
-                address, password = lookup_email()
-                print(f"\nEmail: {address}")
-                print(f"Password: {password}\n")
-            except:
-                pass
+                lookup_account()
+            except Exception as e:
+                print(e)
+                
 
         elif action in ["q", "Q", "quit", "Quit"]:
             print("Exiting Program !!")

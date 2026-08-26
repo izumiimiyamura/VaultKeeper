@@ -17,14 +17,14 @@ def add_account():
     ).fetchall()
 
     # if not, add the app to the apps table
-    if apps is None or app not in apps:
+    if not any(row[0] == app for row in apps):
         try:
             cursor.execute(
                 "INSERT INTO apps (name) VALUES (?)", (app,)
             )
             conn.commit()
-        except:
-            pass
+        except Exception as e:
+            print(e)
 
     # Get the app id
     app_id = get_app_id(app)
@@ -39,13 +39,13 @@ def add_account():
             "SELECT address FROM emails"
         ).fetchall()
 
-        if emails is None or email not in emails:
+        if not any(row[0] == email for row in emails):
             response = input("This email doesn't exist , Would you like to add it? (y/n) ").strip().lower()
 
             if response in ["y", "yes"]:
                 # if that function opens its own connection to avoid locking.
                 conn.close() 
-                add_email(from_accounts=True, address=email)
+                add_email(from_accouts=True, address=email)
                 # Reopen connection to finish adding the account
                 conn = connect_db()
                 cursor = conn.cursor()
@@ -53,6 +53,11 @@ def add_account():
                 print("Email will not be added.")
 
         email_id = get_email_id(email)
+        if email_id is None:
+            print("Account was not added because the email does not exist.")
+            conn.close()
+            return
+
         try:
             cursor.execute(
                 """INSERT INTO accounts (app_id, email_id, username, password_encrypted) 
@@ -67,18 +72,18 @@ def add_account():
             # Always close your connection when done
             conn.close()
 
-    try:
-        cursor.execute(
-            """INSERT INTO accounts (app_id, username, password_encrypted) 
-               VALUES (?, ?, ?)""",
-            (app_id, username, encrypted_password)
-        )
-        conn.commit()
-        print("Account added successfully!")
-    except Exception as e:
-        print(f"Database error: {e}")
-    finally:
-        # Always close your connection when done
-        conn.close()
+    elif not email:
+        try:
+            cursor.execute(
+                """INSERT INTO accounts (app_id, username, password_encrypted) 
+                   VALUES (?, ?, ?)""",
+                (app_id, username, encrypted_password)
+            )
+            conn.commit()
+            print("Account added successfully!")
+        except Exception as e:
+            print(f"Database error: {e}")
+        finally:
+            conn.close()
 
   
